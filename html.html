@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CET138 ePortfolio — HTML section" />
+  <title>02 · HTML — CET138 ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Sashi<b>/</b>cet138</a>
+      <nav class="site-nav" aria-label="Portfolio sections">
+        <a href="index.html">01 Full Stack</a>
+        <a href="html.html" aria-current="page">02 HTML</a>
+        <a href="css.html">03 CSS</a>
+        <a href="bootstrap.html">04 Bootstrap</a>
+        <a href="javascript.html">05 JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Section 02 · Structure</p>
+    <h1>HTML — the skeleton of every page</h1>
+    <p class="lede">
+      HTML (HyperText Markup Language) describes the <strong>structure and meaning</strong> of
+      content. It says <em>what</em> something is — a heading, a navigation menu, a form —
+      not what it looks like. Browsers, screen readers, and search engines all rely on
+      that meaning, which is why <strong>semantic</strong> HTML matters.
+    </p>
+
+    <h2>Semantic structure</h2>
+    <p>
+      Instead of wrapping everything in <code class="inline">&lt;div&gt;</code>, semantic
+      elements describe each region's role. This very page uses them — open DevTools and
+      inspect it. The key landmarks:
+    </p>
+
+    <pre>&lt;header&gt;   site banner and navigation
+&lt;nav&gt;      links to other pages or sections
+&lt;main&gt;     the page's unique content (one per page)
+&lt;article&gt;  self-contained content, e.g. a blog post
+&lt;section&gt;  a thematic grouping with a heading
+&lt;aside&gt;    related but secondary content
+&lt;footer&gt;   closing info — copyright, links</pre>
+
+    <p>
+      Semantics improve <strong>accessibility</strong> (screen readers can jump straight to
+      <code class="inline">&lt;main&gt;</code>), <strong>SEO</strong> (search engines understand
+      the content hierarchy), and <strong>maintainability</strong> (other developers can read
+      the document's intent).
+    </p>
+
+    <h2>Live demo — a form with built-in validation</h2>
+    <p>
+      HTML can validate user input <em>before any JavaScript runs</em>. Try submitting this
+      form empty, or with an invalid email — the browser blocks it using the
+      <code class="inline">required</code>, <code class="inline">type</code>,
+      <code class="inline">minlength</code> and <code class="inline">pattern</code> attributes.
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · native form validation</span><span>no JavaScript involved</span></div>
+      <div class="demo-body">
+        <form action="#" method="get">
+          <div class="grid cols-2">
+            <div class="field">
+              <label for="fullname">Full name</label>
+              <input id="fullname" name="fullname" type="text" required minlength="2" placeholder="Asha Gurung" />
+              <p class="hint">required, minimum 2 characters</p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="asha@example.com" />
+              <p class="hint">type="email" — browser checks the format</p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (Nepal format)</label>
+              <input id="phone" name="phone" type="tel" pattern="9[0-9]{9}" placeholder="98XXXXXXXX" />
+              <p class="hint">pattern="9[0-9]{9}" — a regular expression</p>
+            </div>
+            <div class="field">
+              <label for="course">Course</label>
+              <select id="course" name="course" required>
+                <option value="">Choose…</option>
+                <option>Full Stack Development</option>
+                <option>Database Systems</option>
+                <option>UX Design</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn accent" type="submit">Submit form</button>
+        </form>
+      </div>
+    </div>
+
+    <h2>Live demo — tabular data done properly</h2>
+    <p>
+      Tables are for data, not layout. <code class="inline">&lt;thead&gt;</code>,
+      <code class="inline">&lt;th scope&gt;</code> and <code class="inline">&lt;caption&gt;</code>
+      give the table machine-readable structure:
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · semantic table</span></div>
+      <div class="demo-body">
+        <table class="data">
+          <caption>Core web technologies and the layer they belong to.</caption>
+          <thead>
+            <tr><th scope="col">Technology</th><th scope="col">Role</th><th scope="col">Layer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTML</td><td>Structure &amp; meaning</td><td>Client</td></tr>
+            <tr><td>CSS</td><td>Presentation &amp; layout</td><td>Client</td></tr>
+            <tr><td>JavaScript</td><td>Behaviour &amp; logic</td><td>Client + Server</td></tr>
+            <tr><td>Node.js</td><td>Server runtime</td><td>Server</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>Accessibility essentials</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="mono-label">alt text</span>
+        <p><code class="inline">&lt;img alt="…"&gt;</code> describes images to screen-reader users and shows when an image fails to load.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">labels</span>
+        <p>Every input on this page has a <code class="inline">&lt;label for&gt;</code> linked by id — clicking the label focuses the field.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">heading order</span>
+        <p>Headings descend logically (h1 → h2 → h3) so assistive tech can build a navigable outline of the page.</p>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="index.html">← 01 Full Stack</a>
+      <a href="css.html">Next: 03 CSS →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>CET138 Full Stack Development · Assignment 1</span>
+      <span>Section 02 — HTML</span>
+    </div>
+  </footer>
+</body>
+</html>

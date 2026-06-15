@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CET138 Full Stack Development ePortfolio — Sashi" />
+  <title>CET138 ePortfolio — What is Full Stack Development?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Sashi<b>/</b>cet138</a>
+      <nav class="site-nav" aria-label="Portfolio sections">
+        <a href="index.html" aria-current="page">01 Full Stack</a>
+        <a href="html.html">02 HTML</a>
+        <a href="css.html">03 CSS</a>
+        <a href="bootstrap.html">04 Bootstrap</a>
+        <a href="javascript.html">05 JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Section 01 · CET138 Assignment 1</p>
+    <h1>What is full stack development?</h1>
+    <p class="lede">
+      Full stack development means working across every layer of a web application —
+      the <strong>frontend</strong> the user sees, the <strong>backend</strong> that applies
+      business logic, and the <strong>database</strong> that stores state. A full stack
+      developer can take a feature from an idea to something a real user can click.
+    </p>
+
+    <h2>The stack, layer by layer</h2>
+    <p>Hover or tap each layer to highlight it. This diagram itself is built with the technologies in this portfolio: semantic HTML, CSS transitions, and a few lines of JavaScript.</p>
+
+    <div class="stack-diagram" id="stackDiagram">
+      <div class="stack-layer" tabindex="0">
+        <span class="tier">Client</span>
+        <div>
+          <strong>Browser — HTML · CSS · JavaScript</strong>
+          <p>Renders the interface, handles interaction, and sends HTTP requests. Everything in sections 02–05 of this portfolio lives here.</p>
+        </div>
+      </div>
+      <div class="stack-layer" tabindex="0">
+        <span class="tier">Frontend</span>
+        <div>
+          <strong>UI frameworks &amp; tooling — Bootstrap, React/Next.js</strong>
+          <p>Component libraries and frameworks that make interfaces faster to build, responsive, and consistent across devices.</p>
+        </div>
+      </div>
+      <div class="stack-layer" tabindex="0">
+        <span class="tier">Backend</span>
+        <div>
+          <strong>Server — Node.js / Express</strong>
+          <p>Receives requests, applies business rules (authentication, validation, pricing), and decides what data to return. Runs JavaScript outside the browser.</p>
+        </div>
+      </div>
+      <div class="stack-layer" tabindex="0">
+        <span class="tier">Data</span>
+        <div>
+          <strong>Database — SQL (MySQL/Postgres) or NoSQL (MongoDB)</strong>
+          <p>Persists application state — users, products, orders — so it survives between requests and sessions.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>How one request travels the stack</h2>
+    <p>
+      When a user opens a product page on an e-commerce site, a single click touches
+      every layer. The trace below shows the round trip:
+    </p>
+
+    <div class="trace" aria-label="HTTP request lifecycle">
+      browser <span class="arrow">→</span> GET /products/42
+      <span class="arrow">→</span> Express route
+      <span class="arrow">→</span> SQL: SELECT * FROM products WHERE id = 42
+      <span class="arrow">→</span> JSON response
+      <span class="arrow">→</span> DOM update <span class="dim">// 200 OK · 38 ms</span>
+    </div>
+
+    <p>
+      The frontend never talks to the database directly — the backend sits in between as
+      a gatekeeper, validating input and enforcing rules. Understanding this separation
+      is what "full stack" really means: knowing not just how to build each layer, but
+      how they communicate over HTTP using requests, responses, and JSON.
+    </p>
+
+    <h2>Why companies want full stack developers</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="mono-label">End-to-end</span>
+        <p>One developer can prototype a complete feature — UI, API, and data model — without waiting on hand-offs between teams.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">Better debugging</span>
+        <p>When something breaks, a full stack developer can trace the bug across layers instead of stopping at a boundary.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">Shared language</span>
+        <p>With Node.js, the same language (JavaScript) runs on both client and server, so skills transfer across the whole stack.</p>
+      </div>
+    </div>
+
+    <h2>Explore the portfolio</h2>
+    <p>Each section below is a live, working page demonstrating one core technology, with annotated code and an explanation of how it works.</p>
+
+    <div class="grid cols-2">
+      <a class="card" href="html.html">
+        <span class="mono-label">Section 02</span>
+        <h3>HTML — structure &amp; semantics</h3>
+        <p>Semantic elements, forms with built-in validation, tables, and accessibility.</p>
+      </a>
+      <a class="card" href="css.html">
+        <span class="mono-label">Section 03</span>
+        <h3>CSS — layout &amp; presentation</h3>
+        <p>Flexbox, Grid, custom properties, responsive design, and live animation demos.</p>
+      </a>
+      <a class="card" href="bootstrap.html">
+        <span class="mono-label">Section 04</span>
+        <h3>Bootstrap — rapid UI framework</h3>
+        <p>The grid system, components (cards, modal, accordion), and utility classes.</p>
+      </a>
+      <a class="card" href="javascript.html">
+        <span class="mono-label">Section 05</span>
+        <h3>JavaScript — behaviour &amp; data</h3>
+        <p>DOM manipulation, events, array methods, and fetching JSON from a live API.</p>
+      </a>
+    </div>
+
+    <div class="pager">
+      <span></span>
+      <a href="html.html">Next: 02 HTML →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>CET138 Full Stack Development · Assignment 1</span>
+      <span>Built with HTML · CSS · Bootstrap · JavaScript</span>
+    </div>
+  </footer>
+
+  <script>
+    // Tiny enhancement: clicking/tapping a layer pins its highlight.
+    document.querySelectorAll('.stack-layer').forEach(function (layer) {
+      layer.addEventListener('click', function () {
+        document.querySelectorAll('.stack-layer').forEach(l => l.classList.remove('active'));
+        layer.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

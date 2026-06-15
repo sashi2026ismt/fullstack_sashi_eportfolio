@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CET138 ePortfolio — JavaScript section" />
+  <title>05 · JavaScript — CET138 ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Sashi<b>/</b>cet138</a>
+      <nav class="site-nav" aria-label="Portfolio sections">
+        <a href="index.html">01 Full Stack</a>
+        <a href="html.html">02 HTML</a>
+        <a href="css.html">03 CSS</a>
+        <a href="bootstrap.html">04 Bootstrap</a>
+        <a href="javascript.html" aria-current="page">05 JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Section 05 · Behaviour</p>
+    <h1>JavaScript — making pages interactive</h1>
+    <p class="lede">
+      JavaScript is the only programming language browsers execute natively. It can read
+      and rewrite the DOM (the live document tree), respond to user events, communicate
+      with servers asynchronously, and run the same on the server via Node.js —
+      making it the backbone of full stack development.
+    </p>
+
+    <h2>Live demo — counter with DOM manipulation</h2>
+    <p>
+      Every button click calls a function that updates a variable and writes it back into
+      the DOM using <code class="inline">textContent</code>. This is the foundation of
+      all UI interactivity.
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · DOM manipulation &amp; events</span></div>
+      <div class="demo-body" style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+        <button class="btn ghost" id="btnDec" aria-label="Decrement">− decrement</button>
+        <div class="counter-display" id="counterDisplay" aria-live="polite">0</div>
+        <button class="btn accent" id="btnInc" aria-label="Increment">+ increment</button>
+        <button class="btn ghost" id="btnReset">reset</button>
+      </div>
+    </div>
+
+    <pre>let count = 0;
+const display = document.getElementById('counterDisplay');
+
+document.getElementById('btnInc').addEventListener('click', () => {
+  count++;
+  display.textContent = count;
+});
+
+document.getElementById('btnDec').addEventListener('click', () => {
+  count--;
+  display.textContent = count;
+});</pre>
+
+    <h2>Live demo — To-do list (array methods + template strings)</h2>
+    <p>
+      This demo uses an array as the source of truth, then renders it to the DOM using
+      <code class="inline">Array.map()</code> and <code class="inline">innerHTML</code>.
+      Toggling and deleting items mutate the array and re-render — a simplified version
+      of how React state works.
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · arrays, map, template literals</span></div>
+      <div class="demo-body">
+        <div style="display:flex; gap:0.6rem; margin-bottom:0.5rem;">
+          <input id="todoInput" type="text" placeholder="Add a task…"
+                 style="flex:1; font:inherit; font-size:0.92rem; padding:0.5rem 0.7rem; border:1px solid var(--line); border-radius:8px;" />
+          <button class="btn accent" id="todoAdd">Add</button>
+        </div>
+        <ul class="todo-list" id="todoList" aria-label="Task list"></ul>
+        <p id="todoSummary" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--slate); margin:0.5rem 0 0;"></p>
+      </div>
+    </div>
+
+    <h2>Live demo — fetch() and async/await</h2>
+    <p>
+      The <code class="inline">fetch()</code> API sends HTTP requests from the browser
+      without refreshing the page. <code class="inline">async/await</code> makes the
+      asynchronous code read like synchronous steps. Click the button to pull a random
+      piece of advice from a public REST API:
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · fetch + async/await + JSON</span><span>GET https://api.adviceslip.com/advice</span></div>
+      <div class="demo-body">
+        <button class="btn" id="fetchBtn">Fetch advice</button>
+        <div id="fetchResult" style="margin-top:1rem; font-style:italic; color:var(--slate); min-height:1.5rem;" aria-live="polite"></div>
+        <div id="fetchError" style="color:var(--crimson); font-size:0.85rem; margin-top:0.5rem;"></div>
+      </div>
+    </div>
+
+    <pre>async function fetchAdvice() {
+  const res  = await fetch('https://api.adviceslip.com/advice');
+  const data = await res.json();             // parse JSON body
+  return data.slip.advice;                   // extract field
+}
+
+document.getElementById('fetchBtn')
+  .addEventListener('click', async () => {
+    const advice = await fetchAdvice();
+    document.getElementById('fetchResult').textContent = '"' + advice + '"';
+  });</pre>
+
+    <h2>Live demo — array higher-order methods</h2>
+    <p>
+      <code class="inline">filter()</code>, <code class="inline">map()</code>, and
+      <code class="inline">reduce()</code> are the workhorses of modern JS. They replace
+      manual <code class="inline">for</code> loops with readable, chainable operations.
+      Enter a minimum mark below to filter the results:
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · filter + map + reduce</span></div>
+      <div class="demo-body">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+          <label style="font-size:0.88rem; font-weight:600;" for="filterInput">Min mark:</label>
+          <input id="filterInput" type="number" value="60" min="0" max="100"
+                 style="width:80px; font:inherit; font-size:0.92rem; padding:0.4rem 0.6rem; border:1px solid var(--line); border-radius:8px;" />
+        </div>
+        <div id="filterOutput" style="font-family:var(--font-mono); font-size:0.82rem; line-height:1.8;"></div>
+      </div>
+    </div>
+
+    <pre>const results = [
+  { name: 'Asha',  mark: 82 },
+  { name: 'Binod', mark: 54 },
+  { name: 'Charu', mark: 71 },
+  { name: 'Dev',   mark: 48 },
+  { name: 'Esha',  mark: 90 },
+];
+
+const passing = results
+  .filter(s => s.mark >= threshold)      // keep above threshold
+  .map(s => `${s.name}: ${s.mark}%`);    // format each entry
+
+const avg = passing.reduce((sum, s) => sum + s.mark, 0) / passing.length;</pre>
+
+    <h2>The event loop — why JS doesn't block</h2>
+    <p>
+      JavaScript is <strong>single-threaded</strong> — it processes one task at a time.
+      The event loop keeps it responsive by scheduling callbacks: while waiting for a
+      network response, the browser can still handle clicks and paint frames. This is why
+      <code class="inline">await</code> pauses <em>your function</em> without freezing
+      the whole tab.
+    </p>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="mono-label">Call stack</span>
+        <p>The currently running function and its callers. When it empties, the event loop checks the queue.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">Web APIs</span>
+        <p>Browser features (fetch, setTimeout, DOM events) that run off the main thread and push callbacks when done.</p>
+      </div>
+      <div class="card">
+        <span class="mono-label">Task queue</span>
+        <p>Completed callbacks waiting to be moved onto the call stack when it is free.</p>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="bootstrap.html">← 04 Bootstrap</a>
+      <a href="index.html">↑ Back to start</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>CET138 Full Stack Development · Assignment 1</span>
+      <span>Section 05 — JavaScript</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Counter demo ── */
+    let count = 0;
+    const display = document.getElementById('counterDisplay');
+    function updateDisplay() { display.textContent = count; }
+    document.getElementById('btnInc').addEventListener('click', () => { count++; updateDisplay(); });
+    document.getElementById('btnDec').addEventListener('click', () => { count--; updateDisplay(); });
+    document.getElementById('btnReset').addEventListener('click', () => { count = 0; updateDisplay(); });
+
+    /* ── To-do demo ── */
+    let todos = [
+      { id: 1, text: 'Build the HTML section', done: true },
+      { id: 2, text: 'Style with CSS', done: true },
+      { id: 3, text: 'Add Bootstrap demos', done: false },
+    ];
+    let nextId = 4;
+
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      const summary = document.getElementById('todoSummary');
+      if (todos.length === 0) {
+        list.innerHTML = '<li style="color:var(--slate); font-size:0.88rem;">No tasks yet — add one above.</li>';
+        summary.textContent = '';
+        return;
+      }
+      list.innerHTML = todos.map(t => `
+        <li class="${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} data-id="${t.id}" aria-label="Toggle ${t.text}" />
+          <span>${t.text}</span>
+          <button data-del="${t.id}" aria-label="Delete task">remove</button>
+        </li>`).join('');
+      const doneCount = todos.filter(t => t.done).length;
+      summary.textContent = `${doneCount} of ${todos.length} complete`;
+    }
+
+    document.getElementById('todoList').addEventListener('change', e => {
+      if (e.target.dataset.id) {
+        const id = Number(e.target.dataset.id);
+        todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+        renderTodos();
+      }
+    });
+    document.getElementById('todoList').addEventListener('click', e => {
+      if (e.target.dataset.del) {
+        todos = todos.filter(t => t.id !== Number(e.target.dataset.del));
+        renderTodos();
+      }
+    });
+    document.getElementById('todoAdd').addEventListener('click', () => {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ id: nextId++, text, done: false });
+      input.value = '';
+      renderTodos();
+    });
+    document.getElementById('todoInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('todoAdd').click();
+    });
+    renderTodos();
+
+    /* ── Fetch demo ── */
+    document.getElementById('fetchBtn').addEventListener('click', async () => {
+      const result = document.getElementById('fetchResult');
+      const errEl  = document.getElementById('fetchError');
+      result.textContent = 'Loading…';
+      errEl.textContent  = '';
+      try {
+        const res  = await fetch('https://api.adviceslip.com/advice', { cache: 'no-store' });
+        const data = await res.json();
+        result.textContent = '\u201C' + data.slip.advice + '\u201D';
+      } catch (err) {
+        result.textContent = '';
+        errEl.textContent = 'Could not reach the API — check your connection.';
+      }
+    });
+
+    /* ── Array methods demo ── */
+    const students = [
+      { name: 'Asha',  mark: 82 },
+      { name: 'Binod', mark: 54 },
+      { name: 'Charu', mark: 71 },
+      { name: 'Dev',   mark: 48 },
+      { name: 'Esha',  mark: 90 },
+    ];
+
+    function renderFilter() {
+      const threshold = Number(document.getElementById('filterInput').value) || 0;
+      const passing   = students.filter(s => s.mark >= threshold);
+      const out       = document.getElementById('filterOutput');
+      if (passing.length === 0) {
+        out.innerHTML = '<span style="color:var(--slate)">No students above that mark.</span>';
+        return;
+      }
+      const avg = (passing.reduce((sum, s) => sum + s.mark, 0) / passing.length).toFixed(1);
+      out.innerHTML =
+        passing.map(s => `<span style="display:block">${s.name}: <strong>${s.mark}%</strong></span>`).join('') +
+        `<span style="display:block; margin-top:0.5rem; color:var(--slate)">Average of passing group: ${avg}%</span>`;
+    }
+    document.getElementById('filterInput').addEventListener('input', renderFilter);
+    renderFilter();
+  </script>
+</body>
+</html>

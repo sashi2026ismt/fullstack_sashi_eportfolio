@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CET138 ePortfolio — CSS section" />
+  <title>03 · CSS — CET138 ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Sashi<b>/</b>cet138</a>
+      <nav class="site-nav" aria-label="Portfolio sections">
+        <a href="index.html">01 Full Stack</a>
+        <a href="html.html">02 HTML</a>
+        <a href="css.html" aria-current="page">03 CSS</a>
+        <a href="bootstrap.html">04 Bootstrap</a>
+        <a href="javascript.html">05 JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Section 03 · Presentation</p>
+    <h1>CSS — layout, style &amp; motion</h1>
+    <p class="lede">
+      CSS (Cascading Style Sheets) controls how HTML <strong>looks</strong>: colour,
+      typography, spacing, layout, and animation. The "cascade" means rules combine by
+      <strong>specificity and source order</strong>, so styles can be layered from broad
+      defaults down to precise overrides. Everything you see on this site — including
+      these demos — is styled by one shared stylesheet.
+    </p>
+
+    <h2>Live demo — Flexbox playground</h2>
+    <p>
+      Flexbox lays out items along one axis and makes alignment trivial. Press the buttons
+      to change <code class="inline">justify-content</code> and
+      <code class="inline">align-items</code> on the container and watch the boxes move —
+      the smooth movement is a CSS <code class="inline">transition</code>.
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · flexbox alignment</span><span id="flexReadout">justify-content: flex-start</span></div>
+      <div class="demo-body">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <button class="btn ghost" data-justify="flex-start">flex-start</button>
+          <button class="btn ghost" data-justify="center">center</button>
+          <button class="btn ghost" data-justify="space-between">space-between</button>
+          <button class="btn ghost" data-justify="flex-end">flex-end</button>
+        </div>
+        <div class="flex-playground" id="flexBox">
+          <div class="box">1</div>
+          <div class="box">2</div>
+          <div class="box">3</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Live demo — responsive Grid (resize your window)</h2>
+    <p>
+      CSS Grid handles two-dimensional layout. This grid uses
+      <code class="inline">repeat(auto-fit, minmax(150px, 1fr))</code> — no media queries
+      at all. The browser fits as many 150px+ columns as space allows, then stretches them
+      equally. Resize the window and the cells reflow on their own.
+    </p>
+
+    <div class="demo">
+      <div class="demo-bar"><span>demo · intrinsic responsive grid</span></div>
+      <div class="demo-body">
+        <div class="resp-grid">
+          <div class="cell">cell 1</div><div class="cell">cell 2</div>
+          <div class="cell">cell 3</div><div class="cell">cell 4</div>
+          <div class="cell">cell 5</div><div class="cell">cell 6</div>
+        </div>
+      </div>
+    </div>
+
+    <pre>.resp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}</pre>
+
+    <h2>Live demo — transitions &amp; keyframe animation</h2>
+    <div class="demo">
+      <div class="demo-bar"><span>demo · hover the card</span><span>transition + @keyframes</span></div>
+      <div class="demo-body" style="display:flex; gap:2.5rem; align-items:center; flex-wrap:wrap;">
+        <div class="anim-card" tabindex="0">hover me</div>
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div class="pulse" aria-hidden="true"></div>
+          <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--slate);">@keyframes pulse — runs forever</span>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      The card uses a <code class="inline">transition</code> with a custom easing curve, so the
+      browser animates between the normal and hover states. The dot uses
+      <code class="inline">@keyframes</code>, which defines its own timeline independent of any
+      interaction. The stylesheet also respects
+      <code class="inline">prefers-reduced-motion</code>, disabling animation for users who
+      request it — a small rule with a big accessibility impact.
+    </p>
+
+    <h2>Custom properties (CSS variables)</h2>
+    <p>
+      The whole site is themed from one block of variables. Change
+      <code class="inline">--crimson</code> once and every button, link, and accent updates:
+    </p>
+
+    <pre>:root {
+  --ink: #14202e;      /* primary text  */
+  --paper: #f5f6f4;    /* background    */
+  --crimson: #c4263a;  /* accent colour */
+}
+
+.btn.accent { background: var(--crimson); }
+.eyebrow    { color: var(--crimson); }</pre>
+
+    <h2>The cascade in one example</h2>
+    <pre>p            { color: #14202e; }   /* element selector  (low specificity)  */
+.lede        { color: #2b3845; }   /* class selector    (beats element)     */
+#intro.lede  { color: #c4263a; }   /* id + class        (beats class)       */</pre>
+    <p>
+      All three rules target the same paragraph; the most specific one wins. Understanding
+      specificity is what separates "fighting CSS" from writing it deliberately — and it is
+      the same mental model frameworks like Tailwind and Bootstrap are built on.
+    </p>
+
+    <div class="pager">
+      <a href="html.html">← 02 HTML</a>
+      <a href="bootstrap.html">Next: 04 Bootstrap →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>CET138 Full Stack Development · Assignment 1</span>
+      <span>Section 03 — CSS</span>
+    </div>
+  </footer>
+
+  <script>
+    // Flexbox playground: buttons set justify-content on the container.
+    const flexBox = document.getElementById('flexBox');
+    const readout = document.getElementById('flexReadout');
+    document.querySelectorAll('[data-justify]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        flexBox.style.justifyContent = btn.dataset.justify;
+        readout.textContent = 'justify-content: ' + btn.dataset.justify;
+      });
+    });
+  </script>
+</body>
+</html>
